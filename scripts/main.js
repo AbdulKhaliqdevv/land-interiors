@@ -136,8 +136,11 @@ const statusBox = $("#form-status");
 const sendBtn = $("#send-btn");
 
 function showStatus(type, msg) {
-  statusBox.innerHTML = `<div class="alert alert-${type}" role="alert"></div>`;
-  statusBox.firstChild.textContent = msg;
+  const box = document.createElement("div");
+  box.className = `alert alert-${type}`;
+  box.setAttribute("role", "alert");
+  box.textContent = msg;
+  statusBox.replaceChildren(box);
 }
 function setLoading(on) {
   sending = on;
@@ -225,7 +228,7 @@ updateButton();
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  statusBox.innerHTML = "";
+  statusBox.replaceChildren();
   // Trim first, so a field holding only spaces counts as empty
   $$("input:not([type=checkbox]), textarea", form).forEach((el) => (el.value = el.value.trim()));
   checked.forEach((el) => el !== captchaInput && applyRule(el));
