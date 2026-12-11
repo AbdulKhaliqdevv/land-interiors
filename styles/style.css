@@ -230,3 +230,8 @@ img { max-width: 100%; height: auto; }
 .captcha-row .invalid-feedback { flex-basis: 100%; margin: 0; }
 .contact-form #send-btn:disabled { background: var(--plum); color: #fff; opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 .send-hint { margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--muted); }
+
+/* Phones: the copyright line stays left and leaves room on the right, so the floating WhatsApp button never covers it */
+@media (max-width: 575.98px) {
+  .footer-bottom { text-align: left !important; padding-right: 5.5rem !important; min-height: 5.5rem; }
+}
